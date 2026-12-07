@@ -1,0 +1,25 @@
+# Local MongoDB for development: docker compose up -d
+services:
+  # mongo:
+  #   image: mongo:7
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongo-data:/data/db
+
+  redis:
+    image: redis:7
+    container_name: myblog-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["1025:1025", "8025:8025"]   # 1025 = SMTP, 8025 = inbox UI
+      
+volumes:
+  # mongo-data:
+  redis_data:
+    driver: local
